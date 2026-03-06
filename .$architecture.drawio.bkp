@@ -1,0 +1,187 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.0.3 Chrome/140.0.7339.249 Electron/38.7.0 Safari/537.36" version="29.0.3">
+  <diagram id="architecture" name="Architecture">
+    <mxGraphModel dx="1358" dy="849" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="JS Monitor - Frontend Stability Monitoring System" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="300" y="20" width="500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="browser-group" value="Browser (Client)" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="80" width="320" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="web-app" value="Web Application" style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" parent="browser-group" vertex="1">
+          <mxGeometry x="20" y="40" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sdk" value="@js-monitor/sdk" style="rounded=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;" parent="browser-group" vertex="1">
+          <mxGeometry x="20" y="100" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="plugin-error" value="Error Plugin" style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="browser-group" vertex="1">
+          <mxGeometry x="20" y="140" width="85" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="plugin-perf" value="Performance Plugin" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="browser-group" vertex="1">
+          <mxGeometry x="115" y="140" width="85" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="plugin-api" value="API Plugin" style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="browser-group" vertex="1">
+          <mxGeometry x="210" y="140" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="plugin-rrweb" value="rrweb Recording" style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="browser-group" vertex="1">
+          <mxGeometry x="20" y="180" width="85" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="plugin-resilience" value="Resilience Plugin" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="browser-group" vertex="1">
+          <mxGeometry x="115" y="180" width="85" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="plugin-resource" value="Resource Plugin" style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="browser-group" vertex="1">
+          <mxGeometry x="210" y="180" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="plugin-ws" value="White Screen Detection" style="rounded=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="browser-group" vertex="1">
+          <mxGeometry x="20" y="220" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-sdk-server" value="HTTP POST&#xa;/api/report" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#333333;fontSize=10;fontStyle=0;" parent="1" source="sdk" target="server-group" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="server-group" value="Server (@js-monitor/server)" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="460" y="80" width="320" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="express" value="Express.js" style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" parent="server-group" vertex="1">
+          <mxGeometry x="20" y="40" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="route-report" value="Report API" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="server-group" vertex="1">
+          <mxGeometry x="20" y="80" width="85" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="route-errors" value="Error API" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="server-group" vertex="1">
+          <mxGeometry x="115" y="80" width="85" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="route-perf" value="Perf API" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="server-group" vertex="1">
+          <mxGeometry x="210" y="80" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="route-stability" value="Stability API" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="server-group" vertex="1">
+          <mxGeometry x="20" y="120" width="85" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="route-alert" value="Alert API" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="server-group" vertex="1">
+          <mxGeometry x="115" y="120" width="85" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="route-postmortem" value="Postmortem API" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="server-group" vertex="1">
+          <mxGeometry x="210" y="120" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sourcemap" value="Source Map Restoration" style="rounded=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="server-group" vertex="1">
+          <mxGeometry x="20" y="170" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="fingerprint" value="Error Fingerprinting" style="rounded=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="server-group" vertex="1">
+          <mxGeometry x="160" y="170" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="alert-cron" value="Alert Cron (60s)" style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="server-group" vertex="1">
+          <mxGeometry x="20" y="220" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="weekly-cron" value="Weekly Report Cron" style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="server-group" vertex="1">
+          <mxGeometry x="160" y="220" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlite" value="SQLite (better-sqlite3)" style="shape=cylinder3;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" parent="server-group" vertex="1">
+          <mxGeometry x="80" y="270" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dashboard-group" value="Dashboard (@js-monitor/dashboard)" style="swimlane;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="880" y="80" width="320" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="react" value="React + React Router + Tailwind CSS" style="rounded=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="20" y="40" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="page-overview" value="Error Overview" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="20" y="80" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="page-perf" value="Performance Metrics" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="160" y="80" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="page-stability" value="Stability Dashboard" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="20" y="120" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="page-alerts" value="Alert Management" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="160" y="120" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="page-postmortem" value="Postmortem" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="20" y="160" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="page-investigation" value="Investigation" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="160" y="160" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="recharts" value="Recharts (Charts)" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="20" y="210" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rrweb-player" value="rrweb-player (Replay)" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="160" y="210" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sla-card" value="SLA Pass/Fail Cards" style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="20" y="250" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="subscription" value="Report Subscriptions" style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="dashboard-group" vertex="1">
+          <mxGeometry x="160" y="250" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-dashboard-server" value="REST API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#333333;fontSize=10;" parent="1" source="react" target="express" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="webhook-group" value="Webhook Notifications" style="swimlane;startSize=25;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="460" y="470" width="320" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="feishu" value="Feishu" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="webhook-group" vertex="1">
+          <mxGeometry x="20" y="35" width="65" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="dingtalk" value="DingTalk" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="webhook-group" vertex="1">
+          <mxGeometry x="95" y="35" width="65" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="wecom" value="WeCom" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="webhook-group" vertex="1">
+          <mxGeometry x="170" y="35" width="65" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="teams" value="MS Teams" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="webhook-group" vertex="1">
+          <mxGeometry x="245" y="35" width="65" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="webhook-desc" value="Alerts &amp; Weekly Stability Reports" style="text;html=1;fontSize=10;align=center;fontStyle=2;fontColor=#666666;" parent="webhook-group" vertex="1">
+          <mxGeometry x="40" y="80" width="240" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-server-webhook" value="Webhook POST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;fontSize=10;dashed=1;" parent="1" source="alert-cron" target="webhook-group" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ci-group" value="CI/CD (GitHub Actions)" style="swimlane;startSize=25;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="880" y="470" width="320" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ci-lint" value="Lint &amp; Build" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="ci-group" vertex="1">
+          <mxGeometry x="20" y="35" width="85" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ci-type" value="Type Check" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="ci-group" vertex="1">
+          <mxGeometry x="115" y="35" width="85" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ci-size" value="SDK Size Gate&#xa;&lt; 10KB gzip" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="ci-group" vertex="1">
+          <mxGeometry x="210" y="35" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ci-chaos" value="Chaos Testing Script" style="rounded=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" parent="ci-group" vertex="1">
+          <mxGeometry x="20" y="80" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="shared" value="@js-monitor/shared (TypeScript Types)" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="390" width="320" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-shared-sdk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;fontSize=10;dashed=1;endArrow=open;" parent="1" source="shared" target="browser-group" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="monorepo-note" value="npm workspaces monorepo" style="text;html=1;fontSize=11;fontStyle=2;align=center;fontColor=#999999;" parent="1" vertex="1">
+          <mxGeometry x="40" y="435" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="Data Flow" style="text;html=1;fontSize=11;fontStyle=1;align=left;" parent="1" vertex="1">
+          <mxGeometry x="40" y="480" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1" value="1. SDK captures errors, performance, API calls, recordings in browser" style="text;html=1;fontSize=10;align=left;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="40" y="500" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" value="2. Events batched &amp; sent to server via HTTP POST /api/report" style="text;html=1;fontSize=10;align=left;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="40" y="520" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend3" value="3. Server stores in SQLite, computes fingerprints, restores source maps" style="text;html=1;fontSize=10;align=left;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="40" y="540" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend4" value="4. Cron jobs check alert rules &amp; send weekly reports via webhooks" style="text;html=1;fontSize=10;align=left;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="40" y="560" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend5" value="5. Dashboard visualizes metrics, SLA status, trends, and session replays" style="text;html=1;fontSize=10;align=left;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="40" y="580" width="380" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stabilix Demo App</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    h1 { color: #1a1a1a; }
+    .btn { padding: 8px 16px; margin: 4px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .btn:hover { background: #f0f0f0; }
+    .btn-red { border-color: #ef4444; color: #ef4444; }
+    .btn-yellow { border-color: #f59e0b; color: #f59e0b; }
+    .btn-blue { border-color: #3b82f6; color: #3b82f6; }
+    .section { margin: 24px 0; padding: 16px; border: 1px solid #e5e5e5; border-radius: 8px; }
+    .section h2 { margin-top: 0; font-size: 16px; color: #666; }
+    #log { background: #1a1a1a; color: #4ade80; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 12px; max-height: 200px; overflow-y: auto; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>Stabilix Demo App</h1>
+    <p>点击按钮触发不同类型的监控事件，然后在<a href="http://localhost:3000" target="_blank">监控大盘</a>中查看数据。</p>
+
+    <div class="section">
+      <h2>JS 错误</h2>
+      <button class="btn btn-red" onclick="triggerError()">触发 JS 错误</button>
+      <button class="btn btn-red" onclick="triggerPromiseError()">触发 Promise 错误</button>
+      <button class="btn btn-red" onclick="triggerTypeError()">触发 TypeError</button>
+    </div>
+
+    <div class="section">
+      <h2>资源加载</h2>
+      <button class="btn btn-yellow" onclick="triggerResourceError()">加载不存在的脚本</button>
+      <button class="btn btn-yellow" onclick="triggerImageError()">加载不存在的图片</button>
+    </div>
+
+    <div class="section">
+      <h2>接口请求</h2>
+      <button class="btn btn-blue" onclick="triggerApiSuccess()">正常请求 (200)</button>
+      <button class="btn btn-blue" onclick="triggerApi404()">404 请求</button>
+      <button class="btn btn-blue" onclick="triggerApi500()">500 请求</button>
+      <button class="btn btn-blue" onclick="triggerApiFetch()">Fetch 请求</button>
+    </div>
+
+    <div class="section">
+      <h2>第二期功能</h2>
+      <button class="btn btn-blue" onclick="triggerErrorWithRecording()">触发错误 + 录制回放</button>
+      <button class="btn btn-blue" onclick="triggerRetryDemo()">容灾重试演示 (500)</button>
+      <button class="btn btn-yellow" onclick="triggerCdnFallback()">CDN Fallback 演示</button>
+    </div>
+
+    <div class="section">
+      <h2>日志</h2>
+      <div id="log">SDK 初始化中...\n</div>
+    </div>
+  </div>
+
+  <script>
+    function log(msg) {
+      const el = document.getElementById('log');
+      el.textContent += `[${new Date().toLocaleTimeString()}] ${msg}\n`;
+      el.scrollTop = el.scrollHeight;
+    }
+  </script>
+
+  <!-- Load SDK via IIFE build -->
+  <script src="../../packages/sdk/dist/index.iife.js"></script>
+  <script>
+    // Initialize the monitor SDK with Phase 2 features
+    const monitor = Stabilix.init({
+      appId: 'demo-app',
+      reportUrl: 'http://localhost:3088/api/report',
+      version: '0.2.0',
+      sampleRate: 1.0,       // 100% for demo (normally 10%)
+      errorSampleRate: 1.0,
+      enableWhiteScreen: true,
+      whiteScreenSelector: '#app',
+      // Phase 2: 录制回放
+      enableRecording: true,
+      recordingMaxDuration: 30000,
+      // Phase 2: 详细请求日志
+      enableRequestLog: true,
+      // Phase 2: 容灾能力
+      enableResilience: true,
+      retryCount: 2,
+      retryDelay: 500,
+      retryOn: [500, 502, 503, 504],
+      cdnFallbackMap: {
+        'cdn.example.com': ['cdn-backup1.example.com', 'cdn-backup2.example.com'],
+      },
+      cacheApis: ['/api/config'],
+      cacheTTL: 60000,
+    });
+    log('SDK 已初始化 (appId: demo-app, 含第二期功能)');
+
+    // ===== JS Error triggers =====
+    function triggerError() {
+      log('触发 JS Error...');
+      undefinedFunction();
+    }
+
+    function triggerPromiseError() {
+      log('触发 Promise Rejection...');
+      Promise.reject(new Error('Demo: Unhandled promise rejection'));
+    }
+
+    function triggerTypeError() {
+      log('触发 TypeError...');
+      null.property;
+    }
+
+    // ===== Resource Error triggers =====
+    function triggerResourceError() {
+      log('加载不存在的脚本...');
+      const script = document.createElement('script');
+      script.src = 'https://example.com/nonexistent.js';
+      document.head.appendChild(script);
+    }
+
+    function triggerImageError() {
+      log('加载不存在的图片...');
+      const img = document.createElement('img');
+      img.src = 'https://example.com/nonexistent.png';
+      document.body.appendChild(img);
+    }
+
+    // ===== API triggers =====
+    function triggerApiSuccess() {
+      log('发送正常请求...');
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', 'http://localhost:3088/health');
+      xhr.onload = () => log(`请求完成: ${xhr.status}`);
+      xhr.send();
+    }
+
+    function triggerApi404() {
+      log('发送 404 请求...');
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', 'http://localhost:3088/api/notfound');
+      xhr.onload = () => log(`请求完成: ${xhr.status}`);
+      xhr.send();
+    }
+
+    function triggerApi500() {
+      log('发送 500 请求...');
+      fetch('http://localhost:3088/api/errors/overview')
+        .then(r => log(`请求完成: ${r.status}`))
+        .catch(e => log(`请求失败: ${e.message}`));
+    }
+
+    function triggerApiFetch() {
+      log('使用 Fetch 发送请求...');
+      fetch('http://localhost:3088/health')
+        .then(r => r.json())
+        .then(d => log(`Fetch 完成: ${JSON.stringify(d)}`))
+        .catch(e => log(`Fetch 失败: ${e.message}`));
+    }
+
+    // ===== Phase 2 triggers =====
+    function triggerErrorWithRecording() {
+      log('在页面上操作后触发错误（录制将捕获操作路径）...');
+      // 模拟一些用户操作
+      setTimeout(() => {
+        log('触发错误 — 录制快照将随错误一起上报');
+        undefinedFunction();
+      }, 500);
+    }
+
+    function triggerRetryDemo() {
+      log('发送 500 请求（容灾SDK将自动重试 2 次）...');
+      fetch('http://localhost:3088/api/errors/overview')
+        .then(r => log(`最终响应: ${r.status}${r.headers.get('X-Cache') ? ' (缓存)' : ''}`))
+        .catch(e => log(`请求最终失败: ${e.message}`));
+    }
+
+    function triggerCdnFallback() {
+      log('加载 CDN 资源（失败时将自动切换备用域名）...');
+      const img = document.createElement('img');
+      img.src = 'https://cdn.example.com/test-image.png';
+      img.style.width = '100px';
+      img.style.height = '100px';
+      img.style.border = '1px solid #ddd';
+      img.alt = 'CDN Fallback Test';
+      document.body.appendChild(img);
+    }
+  </script>
+</body>
+</html>

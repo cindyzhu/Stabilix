@@ -1,0 +1,19 @@
+{
+  "name": "stabilix",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:server": "npm -w @stabilix/server run dev",
+    "dev:all": "npm run dev:server && npm run dev:dashboard",
+    "dev:dashboard": "npm -w @stabilix/dashboard run dev",
+    "build:sdk": "npm -w @stabilix/sdk run build",
+    "build:server": "npm -w @stabilix/server run build",
+    "build:dashboard": "npm -w @stabilix/dashboard run build",
+    "build": "npm run build:sdk && npm run build:server && npm run build:dashboard"
+  },
+  "devDependencies": {
+    "typescript": "~5.7.0"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.db
+*.sqlite
+.env
+.DS_Store
+*.map
+coverage/
+reamdme.md
+architecture.drawio

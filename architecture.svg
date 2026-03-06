@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 650" font-family="Arial, sans-serif">
+  <style>
+    .title { font-size: 20px; font-weight: bold; fill: #333; }
+    .group-title { font-size: 13px; font-weight: bold; fill: #333; }
+    .box-text { font-size: 10px; fill: #333; }
+    .box-text-bold { font-size: 11px; font-weight: bold; fill: #333; }
+    .legend-text { font-size: 10px; fill: #666; }
+    .arrow-text { font-size: 9px; fill: #555; }
+  </style>
+
+  <!-- Title -->
+  <text x="625" y="30" text-anchor="middle" class="title">JS Monitor - Frontend Stability Monitoring System</text>
+
+  <!-- Browser/Client Group -->
+  <rect x="30" y="55" width="330" height="260" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+  <text x="195" y="75" text-anchor="middle" class="group-title">Browser (Client)</text>
+
+  <rect x="50" y="90" width="290" height="32" rx="5" fill="#fff2cc" stroke="#d6b656"/>
+  <text x="195" y="111" text-anchor="middle" class="box-text">Web Application</text>
+
+  <rect x="50" y="132" width="290" height="28" rx="5" fill="#e1d5e7" stroke="#9673a6"/>
+  <text x="195" y="151" text-anchor="middle" class="box-text-bold">@js-monitor/sdk</text>
+
+  <!-- SDK Plugins Row 1 -->
+  <rect x="50" y="170" width="90" height="26" rx="4" fill="#f8cecc" stroke="#b85450"/>
+  <text x="95" y="187" text-anchor="middle" class="box-text">Error Plugin</text>
+
+  <rect x="150" y="170" width="90" height="26" rx="4" fill="#d5e8d4" stroke="#82b366"/>
+  <text x="195" y="187" text-anchor="middle" class="box-text">Perf Plugin</text>
+
+  <rect x="250" y="170" width="90" height="26" rx="4" fill="#fff2cc" stroke="#d6b656"/>
+  <text x="295" y="187" text-anchor="middle" class="box-text">API Plugin</text>
+
+  <!-- SDK Plugins Row 2 -->
+  <rect x="50" y="204" width="90" height="26" rx="4" fill="#f8cecc" stroke="#b85450"/>
+  <text x="95" y="221" text-anchor="middle" class="box-text">rrweb Record</text>
+
+  <rect x="150" y="204" width="90" height="26" rx="4" fill="#d5e8d4" stroke="#82b366"/>
+  <text x="195" y="221" text-anchor="middle" class="box-text">Resilience</text>
+
+  <rect x="250" y="204" width="90" height="26" rx="4" fill="#fff2cc" stroke="#d6b656"/>
+  <text x="295" y="221" text-anchor="middle" class="box-text">Resource</text>
+
+  <!-- SDK Plugins Row 3 -->
+  <rect x="50" y="238" width="140" height="26" rx="4" fill="#e1d5e7" stroke="#9673a6"/>
+  <text x="120" y="255" text-anchor="middle" class="box-text">White Screen Detection</text>
+
+  <rect x="200" y="238" width="140" height="26" rx="4" fill="#dae8fc" stroke="#6c8ebf"/>
+  <text x="270" y="255" text-anchor="middle" class="box-text">Batch &amp; Transport</text>
+
+  <!-- Arrow: SDK -> Server -->
+  <line x1="360" y1="146" x2="440" y2="146" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="400" y="138" text-anchor="middle" class="arrow-text">HTTP POST</text>
+  <text x="400" y="150" text-anchor="middle" class="arrow-text">/api/report</text>
+
+  <!-- Server Group -->
+  <rect x="440" y="55" width="330" height="340" rx="8" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+  <text x="605" y="75" text-anchor="middle" class="group-title">Server (@js-monitor/server)</text>
+
+  <rect x="460" y="90" width="290" height="28" rx="5" fill="#fff2cc" stroke="#d6b656"/>
+  <text x="605" y="109" text-anchor="middle" class="box-text-bold">Express.js</text>
+
+  <!-- Server Routes Row 1 -->
+  <rect x="460" y="128" width="90" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="505" y="145" text-anchor="middle" class="box-text">Report API</text>
+
+  <rect x="560" y="128" width="90" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="605" y="145" text-anchor="middle" class="box-text">Error API</text>
+
+  <rect x="660" y="128" width="90" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="705" y="145" text-anchor="middle" class="box-text">Perf API</text>
+
+  <!-- Server Routes Row 2 -->
+  <rect x="460" y="162" width="90" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="505" y="179" text-anchor="middle" class="box-text">Stability API</text>
+
+  <rect x="560" y="162" width="90" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="605" y="179" text-anchor="middle" class="box-text">Alert API</text>
+
+  <rect x="660" y="162" width="90" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="705" y="179" text-anchor="middle" class="box-text">Postmortem API</text>
+
+  <!-- Server Services -->
+  <rect x="460" y="200" width="140" height="26" rx="4" fill="#e1d5e7" stroke="#9673a6"/>
+  <text x="530" y="217" text-anchor="middle" class="box-text">Source Map Restoration</text>
+
+  <rect x="610" y="200" width="140" height="26" rx="4" fill="#e1d5e7" stroke="#9673a6"/>
+  <text x="680" y="217" text-anchor="middle" class="box-text">Error Fingerprinting</text>
+
+  <!-- Cron Jobs -->
+  <rect x="460" y="240" width="140" height="26" rx="4" fill="#f8cecc" stroke="#b85450"/>
+  <text x="530" y="257" text-anchor="middle" class="box-text">Alert Cron (60s)</text>
+
+  <rect x="610" y="240" width="140" height="26" rx="4" fill="#f8cecc" stroke="#b85450"/>
+  <text x="680" y="257" text-anchor="middle" class="box-text">Weekly Report Cron</text>
+
+  <!-- SQLite -->
+  <ellipse cx="605" cy="295" rx="80" ry="12" fill="#dae8fc" stroke="#6c8ebf"/>
+  <rect x="525" y="295" width="160" height="35" fill="#dae8fc" stroke="#6c8ebf"/>
+  <ellipse cx="605" cy="330" rx="80" ry="12" fill="#dae8fc" stroke="#6c8ebf"/>
+  <line x1="525" y1="295" x2="525" y2="330" stroke="#6c8ebf"/>
+  <line x1="685" y1="295" x2="685" y2="330" stroke="#6c8ebf"/>
+  <text x="605" y="318" text-anchor="middle" class="box-text-bold">SQLite</text>
+  <text x="605" y="332" text-anchor="middle" class="box-text">(better-sqlite3)</text>
+
+  <!-- Dashboard Group -->
+  <rect x="880" y="55" width="330" height="340" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+  <text x="1045" y="75" text-anchor="middle" class="group-title">Dashboard (@js-monitor/dashboard)</text>
+
+  <rect x="900" y="90" width="290" height="28" rx="5" fill="#e1d5e7" stroke="#9673a6"/>
+  <text x="1045" y="109" text-anchor="middle" class="box-text-bold">React + React Router + Tailwind CSS</text>
+
+  <!-- Dashboard Pages Row 1 -->
+  <rect x="900" y="128" width="140" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="970" y="145" text-anchor="middle" class="box-text">Error Overview</text>
+
+  <rect x="1050" y="128" width="140" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="1120" y="145" text-anchor="middle" class="box-text">Performance Metrics</text>
+
+  <!-- Dashboard Pages Row 2 -->
+  <rect x="900" y="162" width="140" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="970" y="179" text-anchor="middle" class="box-text">Stability Dashboard</text>
+
+  <rect x="1050" y="162" width="140" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="1120" y="179" text-anchor="middle" class="box-text">Alert Management</text>
+
+  <!-- Dashboard Pages Row 3 -->
+  <rect x="900" y="196" width="140" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="970" y="213" text-anchor="middle" class="box-text">Postmortem</text>
+
+  <rect x="1050" y="196" width="140" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="1120" y="213" text-anchor="middle" class="box-text">Investigation + Replay</text>
+
+  <!-- Dashboard Libraries -->
+  <rect x="900" y="234" width="140" height="26" rx="4" fill="#d5e8d4" stroke="#82b366"/>
+  <text x="970" y="251" text-anchor="middle" class="box-text">Recharts (Charts)</text>
+
+  <rect x="1050" y="234" width="140" height="26" rx="4" fill="#d5e8d4" stroke="#82b366"/>
+  <text x="1120" y="251" text-anchor="middle" class="box-text">rrweb-player (Replay)</text>
+
+  <!-- Dashboard SLA -->
+  <rect x="900" y="270" width="140" height="26" rx="4" fill="#f8cecc" stroke="#b85450"/>
+  <text x="970" y="287" text-anchor="middle" class="box-text">SLA Pass/Fail Cards</text>
+
+  <rect x="1050" y="270" width="140" height="26" rx="4" fill="#f8cecc" stroke="#b85450"/>
+  <text x="1120" y="287" text-anchor="middle" class="box-text">Report Subscriptions</text>
+
+  <!-- Error Detail + Source Map -->
+  <rect x="900" y="306" width="290" height="26" rx="4" fill="#dae8fc" stroke="#6c8ebf"/>
+  <text x="1045" y="323" text-anchor="middle" class="box-text">Error Detail + Source Map Stack Trace</text>
+
+  <!-- Arrow: Dashboard -> Server -->
+  <line x1="880" y1="104" x2="770" y2="104" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="825" y="97" text-anchor="middle" class="arrow-text">REST API</text>
+
+  <!-- Webhook Group -->
+  <rect x="440" y="440" width="330" height="110" rx="8" fill="#fff5f5" stroke="#b85450" stroke-width="2"/>
+  <text x="605" y="460" text-anchor="middle" class="group-title">Webhook Notifications</text>
+
+  <rect x="460" y="470" width="70" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="495" y="487" text-anchor="middle" class="box-text">Feishu</text>
+
+  <rect x="540" y="470" width="70" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="575" y="487" text-anchor="middle" class="box-text">DingTalk</text>
+
+  <rect x="620" y="470" width="70" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="655" y="487" text-anchor="middle" class="box-text">WeCom</text>
+
+  <rect x="700" y="470" width="70" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="735" y="487" text-anchor="middle" class="box-text">MS Teams</text>
+
+  <text x="605" y="525" text-anchor="middle" class="legend-text" font-style="italic">Alerts &amp; Weekly Stability Reports</text>
+
+  <!-- Arrow: Server -> Webhook -->
+  <line x1="605" y1="395" x2="605" y2="440" stroke="#b85450" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrowhead-red)"/>
+  <text x="625" y="425" class="arrow-text">Webhooks</text>
+
+  <!-- CI/CD Group -->
+  <rect x="880" y="440" width="330" height="110" rx="8" fill="#f0e6f6" stroke="#9673a6" stroke-width="2"/>
+  <text x="1045" y="460" text-anchor="middle" class="group-title">CI/CD (GitHub Actions)</text>
+
+  <rect x="900" y="470" width="95" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="947" y="487" text-anchor="middle" class="box-text">Lint &amp; Build</text>
+
+  <rect x="1005" y="470" width="95" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="1052" y="487" text-anchor="middle" class="box-text">Type Check</text>
+
+  <rect x="1110" y="470" width="95" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="1157" y="482" text-anchor="middle" class="box-text">SDK Size Gate</text>
+  <text x="1157" y="494" text-anchor="middle" class="box-text">&lt; 10KB gzip</text>
+
+  <rect x="900" y="506" width="140" height="26" rx="4" fill="#f5f5f5" stroke="#999"/>
+  <text x="970" y="523" text-anchor="middle" class="box-text">Chaos Testing Script</text>
+
+  <!-- Shared Package -->
+  <rect x="30" y="350" width="330" height="30" rx="5" fill="#dae8fc" stroke="#6c8ebf"/>
+  <text x="195" y="370" text-anchor="middle" class="box-text-bold">@js-monitor/shared (TypeScript Types)</text>
+  <text x="195" y="405" text-anchor="middle" class="legend-text" font-style="italic">npm workspaces monorepo</text>
+
+  <!-- Data Flow Legend -->
+  <text x="30" y="450" class="group-title">Data Flow</text>
+  <text x="30" y="470" class="legend-text">1. SDK captures errors, performance, API calls, recordings in browser</text>
+  <text x="30" y="486" class="legend-text">2. Events batched &amp; sent to server via HTTP POST /api/report</text>
+  <text x="30" y="502" class="legend-text">3. Server stores in SQLite, computes fingerprints, restores source maps</text>
+  <text x="30" y="518" class="legend-text">4. Cron jobs check alert rules &amp; send weekly reports via webhooks</text>
+  <text x="30" y="534" class="legend-text">5. Dashboard visualizes metrics, SLA status, trends, and session replays</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+    </marker>
+    <marker id="arrowhead-red" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#b85450"/>
+    </marker>
+  </defs>
+</svg>
